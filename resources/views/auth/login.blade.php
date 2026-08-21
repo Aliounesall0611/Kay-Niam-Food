@@ -13,7 +13,12 @@
         <div class="auth-form-panel">
             <div class="auth-ticket auth-ticket--compact">
                 <header class="auth-ticket__head">
-                    <a class="auth-home-link" href="{{ route('home') }}">← Retour à l’accueil</a><span class="auth-ticket__number">COMPTOIR · 01</span>
+                    <a class="auth-home-link" href="{{ route('home') }}" aria-label="Retour à la page d’accueil">
+                        <svg class="auth-home-link__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                            <path d="M3 11.25 12 4l9 7.25M5.5 9.75V20h13V9.75M9.5 20v-6h5v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>Accueil</span>
+                    </a><span class="auth-ticket__number">COMPTOIR · 01</span>
                     <p class="auth-kicker">Espace client</p><h1 id="login-title">Heureux de vous revoir.</h1><p>Votre prochaine commande n’est plus qu’à quelques gestes.</p>
                 </header>
                 @if ($errors->any())<div class="auth-error-summary" role="alert">Vérifiez les champs indiqués ci-dessous.</div>@endif

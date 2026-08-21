@@ -86,4 +86,18 @@ class InterfaceConsistencyTest extends TestCase
             $this->assertDoesNotMatchRegularExpression('/\son(?:click|submit|change|input|load|error)\s*=/i', $contents, $file->getPathname());
         }
     }
+
+    public function test_mobile_product_media_has_a_visible_responsive_override(): void
+    {
+        $styles = file_get_contents(resource_path('css/app.css'));
+        $hiddenRule = strripos($styles, '.cart-line__media { display: none; }');
+        $visibleRule = strripos($styles, '.cart-line__media { display: block;');
+
+        $this->assertNotFalse($visibleRule, 'Une règle mobile doit maintenir les médias produits visibles.');
+        $this->assertTrue(
+            $hiddenRule === false || $visibleRule > $hiddenRule,
+            'La règle visible doit prendre la priorité sur toute ancienne règle masquant les photos.'
+        );
+        $this->assertStringContainsString('aspect-ratio: 4/3', $styles);
+    }
 }

@@ -22,7 +22,10 @@ class AuthenticationTest extends TestCase
             ->assertSee('affiche-menu-et-prix.webp')
             ->assertSee('autocomplete="username"', false)
             ->assertSee('autocomplete="current-password"', false)
-            ->assertSee('name="remember"', false);
+            ->assertSee('name="remember"', false)
+            ->assertSee('href="'.route('home').'"', false)
+            ->assertSee('aria-label="Retour à la page d’accueil"', false)
+            ->assertSee('auth-home-link__icon', false);
 
         $this->get(route('register'))
             ->assertOk()
@@ -80,7 +83,10 @@ class AuthenticationTest extends TestCase
         $user = User::factory()->create(['phone' => '779876543', 'email' => 'user@example.com', 'password' => 'secret123']);
 
         $this->post(route('login'), ['login' => $user->phone, 'password' => 'secret123'])->assertRedirect(route('dashboard'));
-        $this->post(route('logout'))->assertRedirect(route('home'));
+        session(['private_test_value' => 'must-be-removed']);
+        $this->post(route('logout'))->assertRedirect(route('login'));
+        $this->assertGuest();
+        $this->assertNull(session('private_test_value'));
         $this->post(route('login'), ['login' => $user->email, 'password' => 'secret123'])->assertRedirect(route('dashboard'));
     }
 
