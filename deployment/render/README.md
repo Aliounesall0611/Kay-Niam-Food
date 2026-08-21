@@ -6,10 +6,9 @@ Le service est décrit par `render.yaml` à la racine. Render construit `Dockerf
 
 - `APP_KEY` : résultat de `php artisan key:generate --show`.
 - `APP_URL` : URL HTTPS Render finale, par exemple `https://kaay-niam-food.onrender.com`.
-- `TRUSTED_HOSTS` : même nom d’hôte, sans `https://` ni chemin, par exemple `kaay-niam-food.onrender.com`.
 - `DB_URL` : URL **Session Pooler** Supabase, mot de passe correctement encodé.
 
-Ne jamais enregistrer ces valeurs dans Git.
+Render fournit automatiquement son nom d’hôte à l’application. `TRUSTED_HOSTS` ne devient nécessaire que pour ajouter ensuite un domaine personnalisé. Ne jamais enregistrer les secrets dans Git.
 
 ## Création
 
@@ -31,4 +30,3 @@ Sur le plan gratuit, le système de fichiers Render est éphémère. Les nouvell
 - Création et validation d’une commande.
 - Traitement de la file et envoi des courriels.
 - Remplacement des mots de passe de démonstration avant ouverture publique.
-

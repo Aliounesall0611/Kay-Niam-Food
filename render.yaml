@@ -27,8 +27,6 @@ services:
         value: fr
       - key: APP_FALLBACK_LOCALE
         value: fr
-      - key: TRUSTED_HOSTS
-        sync: false
       - key: SECURITY_HEADERS_ENABLED
         value: "true"
       - key: CSP_ENABLED

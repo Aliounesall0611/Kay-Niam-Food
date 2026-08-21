@@ -56,8 +56,9 @@ class SecurityHardeningTest extends TestCase
     public function test_production_fails_closed_when_critical_security_is_disabled(): void
     {
         $this->app->detectEnvironment(fn (): string => 'production');
+        $requestHost = parse_url((string) config('app.url'), PHP_URL_HOST) ?: 'localhost';
         config([
-            'security.trusted_hosts' => ['localhost'],
+            'security.trusted_hosts' => [$requestHost],
             'security.force_https' => false,
             'security.headers_enabled' => true,
             'security.csp_enabled' => true,
