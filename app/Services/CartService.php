@@ -4,15 +4,22 @@ namespace App\Services;
 
 use App\Models\Product;
 use Illuminate\Support\Collection;
+use Illuminate\Validation\ValidationException;
 
 class CartService
 {
     private const SESSION_KEY = 'cart';
 
+    private const MAX_LINES = 25;
+
     public function add(Product $product, int $quantity, ?string $instructions = null): void
     {
         $cart = session(self::SESSION_KEY, []);
         $existing = $cart[$product->id] ?? null;
+
+        if ($existing === null && count($cart) >= self::MAX_LINES) {
+            throw ValidationException::withMessages(['cart' => 'Le panier ne peut pas contenir plus de 25 produits différents.']);
+        }
 
         $cart[$product->id] = [
             'quantity' => min(20, ($existing['quantity'] ?? 0) + $quantity),
@@ -29,6 +36,11 @@ class CartService
         session([self::SESSION_KEY => $cart]);
     }
 
+    public function contains(Product $product): bool
+    {
+        return array_key_exists((string) $product->id, session(self::SESSION_KEY, []));
+    }
+
     public function remove(Product $product): void
     {
         $cart = session(self::SESSION_KEY, []);
@@ -43,7 +55,7 @@ class CartService
 
     public function details(): Collection
     {
-        $cart = session(self::SESSION_KEY, []);
+        $cart = array_slice(session(self::SESSION_KEY, []), 0, self::MAX_LINES, true);
         $products = Product::query()
             ->with('category')
             ->whereIn('id', array_keys($cart))

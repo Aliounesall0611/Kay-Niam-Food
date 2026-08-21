@@ -18,5 +18,8 @@ class Promotion extends Model
         return ['discount_type' => DiscountType::class, 'value' => 'integer', 'minimum_order_xof' => 'integer', 'maximum_discount_xof' => 'integer', 'usage_limit' => 'integer', 'usage_count' => 'integer', 'starts_at' => 'immutable_datetime', 'ends_at' => 'immutable_datetime', 'is_active' => 'boolean'];
     }
 
-    public function redemptions(): HasMany { return $this->hasMany(PromotionRedemption::class); }
+    public function redemptions(): HasMany
+    {
+        return $this->hasMany(PromotionRedemption::class);
+    }
 }

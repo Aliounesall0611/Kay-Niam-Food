@@ -23,9 +23,10 @@ class SecurityHardeningTest extends TestCase
     {
         config(['security.csp_enabled' => true]);
 
-        $this->get(route('home'))->assertOk()
-            ->assertHeader('Content-Security-Policy')
-            ->assertHeaderMissing('Server');
+        $response = $this->get(route('home'))->assertOk()->assertHeader('Content-Security-Policy')->assertHeaderMissing('Server');
+        $policy = (string) $response->headers->get('Content-Security-Policy');
+        $this->assertStringContainsString("script-src 'self'", $policy);
+        $this->assertStringNotContainsString("script-src 'self' 'unsafe-inline'", $policy);
     }
 
     public function test_login_attempts_are_rate_limited_by_login_and_ip(): void
@@ -35,6 +36,36 @@ class SecurityHardeningTest extends TestCase
         }
 
         $this->post(route('login'), ['login' => 'intrus@example.com', 'password' => 'incorrect'])->assertTooManyRequests();
+    }
+
+    public function test_production_rejects_an_untrusted_host(): void
+    {
+        $this->app->detectEnvironment(fn (): string => 'production');
+        config([
+            'security.trusted_hosts' => ['kaay-niam.example'],
+            'security.force_https' => true,
+            'security.headers_enabled' => true,
+            'security.csp_enabled' => true,
+            'session.secure' => true,
+            'session.encrypt' => true,
+        ]);
+
+        $this->withHeader('Host', 'attaquant.example')->get('/')->assertBadRequest();
+    }
+
+    public function test_production_fails_closed_when_critical_security_is_disabled(): void
+    {
+        $this->app->detectEnvironment(fn (): string => 'production');
+        config([
+            'security.trusted_hosts' => ['localhost'],
+            'security.force_https' => false,
+            'security.headers_enabled' => true,
+            'security.csp_enabled' => true,
+            'session.secure' => true,
+            'session.encrypt' => true,
+        ]);
+
+        $this->get('/')->assertServiceUnavailable();
     }
 
     public function test_security_audit_fails_closed_for_local_insecure_configuration(): void

@@ -3,7 +3,7 @@
 @section('content')
 <section class="client-hub"><header class="client-hub__hero"><div class="container"><div class="client-hub__hero-grid">
 <div class="client-hub__copy app-reveal"><p class="catalog-kicker">Votre comptoir personnel</p><h1>Bonjour,<br><span>{{ auth()->user()->name }}</span></h1><p>Votre prochaine pause gourmande commence ici. Composez votre panier, puis suivez chaque étape jusqu’au retrait.</p><div class="d-flex flex-wrap gap-2"><a class="btn btn-kn btn-lg" href="{{ route('catalog.index') }}">Choisir mon repas <span aria-hidden="true">→</span></a><a class="btn btn-outline-light btn-lg" href="{{ route('client.orders.index') }}">Suivre mes commandes</a></div></div>
-<figure class="client-hub__poster app-reveal"><img src="{{ asset('brand/posters/affiche-burger-signature.png') }}" alt="Burger signature Kaay Niam Food" width="500" height="625"><figcaption>Préparé avec générosité à Bambey</figcaption></figure>
+<figure class="client-hub__poster app-reveal"><img src="{{ asset('brand/posters/affiche-burger-signature.webp') }}" alt="Burger signature Kaay Niam Food" width="500" height="625"><figcaption>Préparé avec générosité à Bambey</figcaption></figure>
 </div></div></header><div class="container py-5"><div class="client-hub__heading app-reveal"><div><p class="catalog-kicker mb-1">Votre espace</p><h2>Que voulez-vous faire ?</h2></div><span class="client-hub__number">COMPTOIR № {{ str_pad((string) auth()->id(), 4, '0', STR_PAD_LEFT) }}</span></div>
 <div class="client-hub__actions">
 @foreach([

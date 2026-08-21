@@ -11,7 +11,7 @@
             <h1 class="display-4 fw-bold mb-3">{{ $product->name }}</h1>
             <p class="lead text-secondary">{{ $product->description ?: 'Une recette généreuse signée Kaay Niam Food.' }}</p>
             <div class="price-ticket my-3"><div class="price-display display-6">{{ number_format($product->price_xof, 0, ',', ' ') }} F CFA</div><small><span class="status-dot {{ $product->is_available ? '' : 'off' }}"></span> {{ $product->is_available ? 'Disponible aujourd’hui' : 'Momentanément indisponible' }}</small></div>
-            @if($product->is_available)
+            @if($product->is_available && auth()->user()?->role === \App\Enums\UserRole::Client)
                 <form class="add-to-cart-panel mt-3" method="POST" action="{{ route('cart.store', $product) }}">@csrf
                     <div class="row g-3 align-items-end">
                         <div class="col-4"><label class="form-label" for="quantity">Quantité</label><input class="form-control form-control-lg" id="quantity" name="quantity" type="number" min="1" max="20" value="{{ old('quantity', 1) }}" required></div>
@@ -19,8 +19,12 @@
                         <div class="col-12"><button class="btn btn-kn btn-lg w-100" type="submit">Ajouter au panier</button></div>
                     </div>
                 </form>
-            @else
+            @elseif(! $product->is_available)
                 <button class="btn btn-secondary btn-lg mt-3" type="button" disabled>Indisponible actuellement</button>
+            @elseif(auth()->guest())
+                <a class="btn btn-kn btn-lg mt-3" href="{{ route('login') }}">Se connecter pour commander</a>
+            @else
+                <p class="alert alert-light border mt-3 mb-0">La commande en ligne est réservée aux comptes clients.</p>
             @endif
             <a class="mt-3 text-success fw-bold" href="{{ route('catalog.index') }}">Continuer à explorer le menu →</a>
         </div>

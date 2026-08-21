@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Secretary;
 
 use App\Enums\OrderStatus;
+use App\Enums\PaymentStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Secretary\TransitionOrderRequest;
 use App\Models\Order;
@@ -11,11 +12,10 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
-use Illuminate\Support\Str;
-use App\Enums\PaymentStatus;
 
 class OrderController extends Controller
 {
@@ -23,7 +23,7 @@ class OrderController extends Controller
     {
         $validated = $request->validate([
             'status' => ['nullable', Rule::enum(OrderStatus::class)],
-            'search' => ['nullable', 'string', 'max:80'],
+            'search' => ['nullable', 'string', 'min:3', 'max:80'],
         ]);
         $search = trim((string) ($validated['search'] ?? ''));
 
@@ -31,9 +31,9 @@ class OrderController extends Controller
             ->when($validated['status'] ?? null, fn (Builder $query, string $status): Builder => $query->where('status', $status))
             ->when($search !== '', function (Builder $query) use ($search): void {
                 $query->where(function (Builder $nested) use ($search): void {
-                    $nested->whereLike('reference', "%{$search}%", caseSensitive: false)
-                        ->orWhereLike('customer_name', "%{$search}%", caseSensitive: false)
-                        ->orWhereLike('customer_phone', "%{$search}%", caseSensitive: false);
+                    $nested->whereLike('reference', "{$search}%", caseSensitive: false)
+                        ->orWhereLike('customer_name', "{$search}%", caseSensitive: false)
+                        ->orWhereLike('customer_phone', "{$search}%", caseSensitive: false);
                 });
             })
             ->latest()

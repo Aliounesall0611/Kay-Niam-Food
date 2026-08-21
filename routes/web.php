@@ -35,13 +35,6 @@ Route::get('/', HomeController::class)->name('home');
 Route::get('/contact', ContactController::class)->name('contact');
 Route::get('/menu', [CatalogController::class, 'index'])->name('catalog.index');
 Route::get('/menu/{product:slug}', [CatalogController::class, 'show'])->name('catalog.show');
-Route::get('/panier', [CartController::class, 'index'])->name('cart.index');
-Route::post('/panier/promotion', [CartPromotionController::class, 'store'])->middleware('throttle:20,1')->name('cart.promotion.apply');
-Route::delete('/panier/promotion', [CartPromotionController::class, 'destroy'])->name('cart.promotion.remove');
-Route::post('/panier/{product}', [CartController::class, 'store'])->name('cart.store');
-Route::patch('/panier/{product}', [CartController::class, 'update'])->name('cart.update');
-Route::delete('/panier/{product}', [CartController::class, 'destroy'])->name('cart.destroy');
-Route::delete('/panier', [CartController::class, 'clear'])->name('cart.clear');
 
 Route::middleware('guest')->group(function (): void {
     Route::get('/inscription', [RegisteredUserController::class, 'create'])->name('register');
@@ -63,6 +56,13 @@ Route::middleware('auth')->group(function (): void {
 
     Route::view('/client', 'dashboards.client')->middleware('role:client')->name('client.dashboard');
     Route::middleware('role:client')->group(function (): void {
+        Route::get('/panier', [CartController::class, 'index'])->name('cart.index');
+        Route::post('/panier/promotion', [CartPromotionController::class, 'store'])->middleware('throttle:cart')->name('cart.promotion.apply');
+        Route::delete('/panier/promotion', [CartPromotionController::class, 'destroy'])->middleware('throttle:cart')->name('cart.promotion.remove');
+        Route::post('/panier/{product}', [CartController::class, 'store'])->middleware('throttle:cart')->name('cart.store');
+        Route::patch('/panier/{product}', [CartController::class, 'update'])->middleware('throttle:cart')->name('cart.update');
+        Route::delete('/panier/{product}', [CartController::class, 'destroy'])->middleware('throttle:cart')->name('cart.destroy');
+        Route::delete('/panier', [CartController::class, 'clear'])->middleware('throttle:cart')->name('cart.clear');
         Route::get('/commande/confirmer', [CheckoutController::class, 'create'])->name('checkout.create');
         Route::post('/commande/confirmer', [CheckoutController::class, 'store'])->middleware('throttle:checkout')->name('checkout.store');
         Route::get('/mes-commandes', [ClientOrderController::class, 'index'])->name('client.orders.index');

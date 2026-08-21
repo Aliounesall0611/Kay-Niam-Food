@@ -17,28 +17,31 @@ class PaymentController extends Controller
     {
         $filters = $request->validated();
         $search = trim((string) ($filters['search'] ?? ''));
-        $query = Payment::query()->with(['order', 'recorder'])
+        $query = Payment::query()
             ->when($filters['status'] ?? null, fn (Builder $query, string $status): Builder => $query->where('status', $status))
             ->when($filters['method'] ?? null, fn (Builder $query, string $method): Builder => $query->where('method', $method))
             ->when($filters['from'] ?? null, fn (Builder $query, string $from): Builder => $query->where('created_at', '>=', CarbonImmutable::createFromFormat('Y-m-d', $from, 'Africa/Dakar')->startOfDay()))
             ->when($filters['to'] ?? null, fn (Builder $query, string $to): Builder => $query->where('created_at', '<=', CarbonImmutable::createFromFormat('Y-m-d', $to, 'Africa/Dakar')->endOfDay()))
             ->when($search !== '', function (Builder $query) use ($search): void {
                 $query->where(function (Builder $nested) use ($search): void {
-                    $nested->whereLike('transaction_reference', "%{$search}%", caseSensitive: false)
-                        ->orWhereHas('order', fn (Builder $order): Builder => $order->whereLike('reference', "%{$search}%", caseSensitive: false));
+                    $nested->whereLike('transaction_reference', "{$search}%", caseSensitive: false)
+                        ->orWhereHas('order', fn (Builder $order): Builder => $order->whereLike('reference', "{$search}%", caseSensitive: false));
                 });
             });
 
-        $metricsQuery = clone $query;
+        $summary = (clone $query)->reorder()->selectRaw(
+            'COUNT(*) AS transactions, COALESCE(SUM(CASE WHEN status = ? THEN amount_xof ELSE 0 END), 0) AS paid_xof, COALESCE(SUM(CASE WHEN status = ? THEN 1 ELSE 0 END), 0) AS pending, COALESCE(SUM(CASE WHEN status = ? THEN 1 ELSE 0 END), 0) AS failed',
+            [PaymentStatus::Paid->value, PaymentStatus::Pending->value, PaymentStatus::Failed->value]
+        )->firstOrFail();
         $metrics = [
-            'transactions' => (clone $metricsQuery)->count(),
-            'paid_xof' => (int) (clone $metricsQuery)->where('status', PaymentStatus::Paid)->sum('amount_xof'),
-            'pending' => (clone $metricsQuery)->where('status', PaymentStatus::Pending)->count(),
-            'failed' => (clone $metricsQuery)->where('status', PaymentStatus::Failed)->count(),
+            'transactions' => (int) $summary->transactions,
+            'paid_xof' => (int) $summary->paid_xof,
+            'pending' => (int) $summary->pending,
+            'failed' => (int) $summary->failed,
         ];
 
         return view('admin.payments.index', [
-            'payments' => $query->latest()->paginate(20)->withQueryString(),
+            'payments' => $query->with(['order', 'recorder'])->latest()->paginate(20)->withQueryString(),
             'filters' => array_merge($filters, ['search' => $search]),
             'statuses' => PaymentStatus::cases(), 'methods' => PaymentMethod::cases(), 'metrics' => $metrics,
             'methodLabels' => $this->methodLabels(), 'statusLabels' => $this->statusLabels(),

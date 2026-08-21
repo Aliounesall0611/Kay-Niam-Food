@@ -34,7 +34,7 @@
     </div></section>
 
     <section class="contact-visit" aria-labelledby="visit-title"><div class="container contact-visit__grid">
-        <figure class="contact-visit__poster home-reveal"><img src="{{ asset('brand/posters/affiche-partage-famille.png') }}" alt="Ambiance gourmande et conviviale Kaay Niam Food" width="1024" height="1536" loading="lazy"><figcaption>{{ $business['slogan'] }}</figcaption></figure>
+        <figure class="contact-visit__poster home-reveal"><img src="{{ asset('brand/posters/affiche-partage-famille.webp') }}" alt="Ambiance gourmande et conviviale Kaay Niam Food" width="1024" height="1536" loading="lazy"><figcaption>{{ $business['slogan'] }}</figcaption></figure>
         <div class="contact-visit__copy">
             <p class="contact-kicker">Nous trouver</p><h2 id="visit-title">Le repère gourmand<br>de {{ $business['city'] }}.</h2>
             <address><span aria-hidden="true">⌖</span><div><strong>{{ $business['city'] }}</strong><p>{{ $business['address'] }}</p></div></address>

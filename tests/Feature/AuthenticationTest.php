@@ -19,7 +19,7 @@ class AuthenticationTest extends TestCase
         $this->get(route('login'))
             ->assertOk()
             ->assertSee('Heureux de vous revoir.')
-            ->assertSee('affiche-menu-et-prix.png')
+            ->assertSee('affiche-menu-et-prix.webp')
             ->assertSee('autocomplete="username"', false)
             ->assertSee('autocomplete="current-password"', false)
             ->assertSee('name="remember"', false);
@@ -27,7 +27,7 @@ class AuthenticationTest extends TestCase
         $this->get(route('register'))
             ->assertOk()
             ->assertSee('Votre prochaine commande commence ici.')
-            ->assertSee('affiche-partage-famille.png')
+            ->assertSee('affiche-partage-famille.webp')
             ->assertSee('autocomplete="name"', false)
             ->assertSee('autocomplete="tel"', false)
             ->assertSee('autocomplete="email"', false)

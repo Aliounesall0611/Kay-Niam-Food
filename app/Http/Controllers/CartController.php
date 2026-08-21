@@ -7,6 +7,7 @@ use App\Services\CartService;
 use App\Services\PromotionService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class CartController extends Controller
@@ -16,8 +17,11 @@ class CartController extends Controller
         $cartItems = $cart->details();
         $subtotal = (int) $cartItems->sum('total_xof');
         $promotionQuote = null;
-        try { $promotionQuote = $promotions->quote($subtotal, session('promotion_code')); }
-        catch (\Illuminate\Validation\ValidationException) { session()->forget('promotion_code'); }
+        try {
+            $promotionQuote = $promotions->quote($subtotal, session('promotion_code'));
+        } catch (ValidationException) {
+            session()->forget('promotion_code');
+        }
 
         return view('cart.index', ['cartItems' => $cartItems, 'subtotal' => $subtotal, 'promotionQuote' => $promotionQuote, 'total' => $promotionQuote['total_xof'] ?? $subtotal]);
     }
@@ -33,6 +37,7 @@ class CartController extends Controller
 
     public function update(Request $request, Product $product, CartService $cart): RedirectResponse
     {
+        abort_unless($cart->contains($product), 404);
         $validated = $request->validate(['quantity' => ['required', 'integer', 'between:1,20'], 'instructions' => ['nullable', 'string', 'max:500']]);
         $cart->update($product, $validated['quantity'], $validated['instructions'] ?? null);
 

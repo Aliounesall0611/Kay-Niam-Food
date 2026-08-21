@@ -9,7 +9,7 @@
                 <p class="home-eyebrow">Le comptoir gourmand de Bambey</p>
                 <h1 id="home-title">Le goût qui<br><em>rassemble Bambey.</em></h1>
                 <p class="home-hero__lead">Bon goût <span aria-hidden="true">•</span> Bonheur <span aria-hidden="true">•</span> Partage</p>
-                <div class="home-hero__mobile-food" aria-hidden="true"><img src="{{ asset('brand/posters/affiche-burger-signature.png') }}" alt="" width="1024" height="1536"></div>
+                <div class="home-hero__mobile-food" aria-hidden="true"><img src="{{ asset('brand/posters/affiche-burger-signature.webp') }}" alt="" width="1024" height="1536"></div>
                 <div class="home-actions">
                     <a class="home-button home-button--primary" href="{{ route('catalog.index') }}">Commander maintenant <span aria-hidden="true">→</span></a>
                     <a class="home-button home-button--ghost" href="#nos-categories">Voir les catégories</a>
@@ -20,7 +20,7 @@
                 </dl>
             </div>
             <div class="home-hero__visual home-reveal home-reveal--late">
-                <div class="home-poster-frame"><img src="{{ asset('brand/posters/affiche-burger-signature.png') }}" alt="Burger signature, sandwich, fataya et tacos Kaay Niam Food" width="1024" height="1536" fetchpriority="high"></div>
+                <div class="home-poster-frame"><img src="{{ asset('brand/posters/affiche-burger-signature.webp') }}" alt="Burger signature, sandwich, fataya et tacos Kaay Niam Food" width="1024" height="1536" fetchpriority="high"></div>
                 <span class="home-stamp" aria-hidden="true">Fait à<br>Bambey</span>
                 <span class="home-scribble" aria-hidden="true">Ça donne faim !</span>
             </div>
@@ -80,7 +80,7 @@
     @endforeach
 
     <section class="home-story" aria-labelledby="order-steps-title"><div class="container home-story__grid">
-        <figure class="home-story__poster home-reveal"><img src="{{ asset('brand/posters/affiche-partage-famille.png') }}" alt="Affiche Kaay Niam Food célébrant le partage autour d'un repas" width="1024" height="1536" loading="lazy"><figcaption>Bon goût • Bonheur • Partage</figcaption></figure>
+        <figure class="home-story__poster home-reveal"><img src="{{ asset('brand/posters/affiche-partage-famille.webp') }}" alt="Affiche Kaay Niam Food célébrant le partage autour d'un repas" width="1024" height="1536" loading="lazy"><figcaption>Bon goût • Bonheur • Partage</figcaption></figure>
         <div class="home-story__copy"><p class="home-eyebrow">Simple comme bonjour</p><h2 id="order-steps-title">De votre envie<br>à votre assiette.</h2>
             <ol class="home-steps"><li class="home-reveal"><span>01</span><div><h3>Choisissez</h3><p>Parcourez les catégories et personnalisez votre plat sur sa fiche.</p></div></li><li class="home-reveal"><span>02</span><div><h3>Confirmez</h3><p>Envoyez votre panier. Notre équipe vous appelle pour tout vérifier.</p></div></li><li class="home-reveal"><span>03</span><div><h3>Savourez</h3><p>Votre commande est préparée avec soin, juste pour vous.</p></div></li></ol>
         </div>

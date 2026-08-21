@@ -16,22 +16,29 @@ class CartAndCheckoutTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_guest_can_build_a_cart_but_must_login_to_checkout(): void
+    public function test_cart_is_reserved_for_authenticated_clients(): void
     {
         $product = $this->product();
 
         $this->post(route('cart.store', $product), ['quantity' => 2, 'instructions' => 'Sans oignon'])
-            ->assertRedirect(route('cart.index'));
+            ->assertRedirect(route('login'));
+        $this->get(route('cart.index'))->assertRedirect(route('login'));
 
+        $staff = User::factory()->create(['role' => UserRole::Secretary]);
+        $this->actingAs($staff)->get(route('cart.index'))->assertForbidden();
+
+        $client = User::factory()->create(['role' => UserRole::Client]);
+        $this->actingAs($client)->post(route('cart.store', $product), ['quantity' => 2, 'instructions' => 'Sans oignon'])
+            ->assertRedirect(route('cart.index'));
         $this->get(route('cart.index'))->assertOk()->assertSee($product->name)->assertSee('Sans oignon');
-        $this->get(route('checkout.create'))->assertRedirect(route('login'));
     }
 
     public function test_unavailable_product_cannot_be_added(): void
     {
         $product = $this->product(['is_available' => false]);
+        $client = User::factory()->create(['role' => UserRole::Client]);
 
-        $this->post(route('cart.store', $product), ['quantity' => 1])->assertNotFound();
+        $this->actingAs($client)->post(route('cart.store', $product), ['quantity' => 1])->assertNotFound();
     }
 
     public function test_client_checkout_creates_server_priced_order_and_initial_history(): void

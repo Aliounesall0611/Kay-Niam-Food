@@ -5,7 +5,7 @@
     <div class="auth-layout">
         <aside class="auth-invitation" aria-label="Bienvenue chez Kaay Niam Food">
             <a class="auth-brand" href="{{ route('home') }}" aria-label="Retour à l’accueil de Kaay Niam Food"><img src="{{ asset('brand/kaay-niam-logo.svg') }}" alt="Kaay Niam Food"></a>
-            <div class="auth-poster auth-poster--register home-reveal" aria-hidden="true"><img src="{{ asset('brand/posters/affiche-partage-famille.png') }}" alt=""><span class="auth-poster__label">Bambey · Fait avec plaisir</span></div>
+            <div class="auth-poster auth-poster--register home-reveal" aria-hidden="true"><img src="{{ asset('brand/posters/affiche-partage-famille.webp') }}" alt=""><span class="auth-poster__label">Bambey · Fait avec plaisir</span></div>
             <div class="auth-invitation__copy home-reveal"><p class="auth-kicker">Simple, rapide, gourmand</p><h2>Votre menu préféré, toujours à portée de main.</h2><p>Un compte suffit pour commander, retrouver vos achats et recevoir les nouvelles de votre commande.</p></div>
             <ol class="auth-mini-steps home-reveal home-reveal--late"><li><span>01</span>Créez votre compte</li><li><span>02</span>Composez votre panier</li><li><span>03</span>Confirmez par téléphone</li></ol>
         </aside>

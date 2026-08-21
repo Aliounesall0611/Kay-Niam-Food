@@ -5,10 +5,10 @@ namespace App\Http\Controllers;
 use App\Enums\OrderStatus;
 use App\Enums\OrderType;
 use App\Enums\PaymentStatus;
+use App\Enums\UserRole;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
-use App\Enums\UserRole;
 use App\Notifications\NewOrderNotification;
 use App\Services\CartService;
 use App\Services\PromotionService;
@@ -89,7 +89,9 @@ class CheckoutController extends Controller
                     'total_xof' => $product->price_xof * $line['quantity'], 'instructions' => $line['instructions'],
                 ]);
             }
-            if ($promotionQuote) $promotions->redeem($promotionQuote, $order, $request->user());
+            if ($promotionQuote) {
+                $promotions->redeem($promotionQuote, $order, $request->user());
+            }
 
             $order->statusHistory()->create(['changed_by' => $request->user()->id, 'new_status' => OrderStatus::PendingValidation, 'reason' => 'Commande confirmée par le client.']);
 

@@ -5,7 +5,9 @@ namespace Tests\Feature;
 use App\Enums\OrderStatus;
 use App\Enums\PaymentStatus;
 use App\Enums\UserRole;
+use App\Models\Category;
 use App\Models\Order;
+use App\Models\Product;
 use App\Models\User;
 use App\Notifications\NewOrderNotification;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -24,8 +26,8 @@ class OrderNotificationTest extends TestCase
         $admin = User::factory()->create(['role' => UserRole::Admin, 'is_active' => true]);
         $inactive = User::factory()->create(['role' => UserRole::Secretary, 'is_active' => false]);
         $client = User::factory()->create(['role' => UserRole::Client]);
-        $category = \App\Models\Category::query()->create(['name' => 'Menus', 'slug' => 'menus', 'is_active' => true]);
-        $product = \App\Models\Product::query()->create(['category_id' => $category->id, 'name' => 'Menu test', 'slug' => 'menu-test', 'price_xof' => 2000, 'is_available' => true]);
+        $category = Category::query()->create(['name' => 'Menus', 'slug' => 'menus', 'is_active' => true]);
+        $product = Product::query()->create(['category_id' => $category->id, 'name' => 'Menu test', 'slug' => 'menu-test', 'price_xof' => 2000, 'is_available' => true]);
         $token = (string) Str::uuid();
 
         $this->actingAs($client)->withSession([

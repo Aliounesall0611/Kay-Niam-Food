@@ -11,8 +11,14 @@ class SecurityHeaders
     public function handle(Request $request, Closure $next): Response
     {
         $trustedHosts = config('security.trusted_hosts', []);
-        if (app()->isProduction() && $trustedHosts !== [] && ! in_array($request->getHost(), $trustedHosts, true)) {
-            abort(400, 'Hôte non autorisé.');
+        if (app()->isProduction()) {
+            if ($trustedHosts === [] || ! in_array(strtolower($request->getHost()), $trustedHosts, true)) {
+                abort(400, 'Hôte non autorisé.');
+            }
+
+            if (! config('security.force_https') || ! config('security.headers_enabled') || ! config('security.csp_enabled') || ! config('session.secure') || ! config('session.encrypt')) {
+                abort(503, 'Configuration de sécurité incomplète.');
+            }
         }
 
         $response = $next($request);
@@ -35,7 +41,7 @@ class SecurityHeaders
             $response->headers->set('Content-Security-Policy', implode('; ', [
                 "default-src 'self'", "base-uri 'self'", "object-src 'none'", "frame-ancestors 'none'",
                 "form-action 'self'", "img-src 'self' data: blob:", "font-src 'self' data:",
-                "style-src 'self' 'unsafe-inline'", "script-src 'self' 'unsafe-inline'", "connect-src 'self'",
+                "style-src 'self' 'unsafe-inline'", "script-src 'self'", "connect-src 'self'", 'upgrade-insecure-requests',
             ]));
         }
 

@@ -22,7 +22,7 @@ class PaymentFilterRequest extends FormRequest
         return [
             'status' => ['nullable', Rule::enum(PaymentStatus::class)],
             'method' => ['nullable', Rule::enum(PaymentMethod::class)],
-            'search' => ['nullable', 'string', 'max:100'],
+            'search' => ['nullable', 'string', 'min:3', 'max:100'],
             'from' => ['nullable', 'date_format:Y-m-d'],
             'to' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:from'],
         ];

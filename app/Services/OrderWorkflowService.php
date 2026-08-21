@@ -3,8 +3,8 @@
 namespace App\Services;
 
 use App\Enums\OrderStatus;
-use App\Models\Order;
 use App\Models\ActivityLog;
+use App\Models\Order;
 use App\Models\User;
 use App\Notifications\OrderStatusChangedNotification;
 use Illuminate\Validation\ValidationException;
@@ -50,7 +50,7 @@ class OrderWorkflowService
             'new_status' => $target,
             'reason' => $reason,
         ]);
-        ActivityLog::create(['user_id'=>$actor->id,'action'=>'order.status_changed','subject_type'=>Order::class,'subject_id'=>$order->id,'old_values'=>['status'=>$oldStatus->value],'new_values'=>['status'=>$target->value,'reason'=>$reason],'ip_address'=>$ipAddress]);
+        ActivityLog::create(['user_id' => $actor->id, 'action' => 'order.status_changed', 'subject_type' => Order::class, 'subject_id' => $order->id, 'old_values' => ['status' => $oldStatus->value], 'new_values' => ['status' => $target->value, 'reason' => $reason], 'ip_address' => $ipAddress]);
 
         $customer = $order->customer()->where('is_active', true)->first();
         $customer?->notify(new OrderStatusChangedNotification($order, $target));
