@@ -12,7 +12,7 @@ WORKDIR /app
 COPY composer.json composer.lock ./
 RUN composer install --no-dev --no-interaction --no-scripts --prefer-dist --optimize-autoloader
 
-FROM php:8.3-apache-bookworm AS runtime
+FROM php:8.4-apache-bookworm AS runtime
 ENV APP_ENV=production APP_DEBUG=false PORT=10000
 RUN apt-get update && apt-get install -y --no-install-recommends \
         libfreetype6-dev libicu-dev libjpeg62-turbo-dev libonig-dev libpng-dev libpq-dev libzip-dev supervisor unzip \
@@ -34,4 +34,3 @@ RUN chmod +x /usr/local/bin/kaay-niam-start \
     && chown -R www-data:www-data storage bootstrap/cache
 EXPOSE 10000
 ENTRYPOINT ["/usr/local/bin/kaay-niam-start"]
-
