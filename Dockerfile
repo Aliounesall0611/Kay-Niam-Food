@@ -25,6 +25,7 @@ WORKDIR /var/www/html
 COPY . .
 COPY --from=dependencies /app/vendor ./vendor
 COPY --from=frontend /app/public/build ./public/build
+COPY deployment/render/apache-ports.conf /etc/apache2/ports.conf
 COPY deployment/render/apache-vhost.conf /etc/apache2/sites-available/000-default.conf
 COPY deployment/render/opcache.ini /usr/local/etc/php/conf.d/99-kaay-niam.ini
 COPY deployment/render/supervisord.conf /etc/supervisor/conf.d/kaay-niam.conf

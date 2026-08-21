@@ -43,6 +43,8 @@ class DeploymentReadinessTest extends TestCase
         $this->assertStringContainsString('FROM php:8.4-apache-bookworm', file_get_contents(base_path('Dockerfile')));
         $this->assertFileExists(base_path('render.yaml'));
         $this->assertFileExists(base_path('deployment/render/start.sh'));
+        $this->assertSame("Listen 10000\n", file_get_contents(base_path('deployment/render/apache-ports.conf')));
+        $this->assertStringContainsString('DocumentRoot /var/www/html/public', file_get_contents(base_path('deployment/render/apache-vhost.conf')));
         $this->assertStringContainsString('/health/live', file_get_contents(base_path('render.yaml')));
         $this->assertStringNotContainsString('DB_PASSWORD=', file_get_contents(base_path('render.yaml')));
         $this->assertArrayHasKey('app:backup-database', Artisan::all());
