@@ -1,0 +1,22 @@
+KAAY NIAM FOOD — PALETTE OFFICIELLE
+
+VERT FORÊT PRINCIPAL
+HEX #063D2E | RGB 6, 61, 46 | CMJN 90, 0, 25, 76
+
+VERT PROFOND
+HEX #02291F | RGB 2, 41, 31 | CMJN 95, 0, 24, 84
+
+ORANGE DORÉ
+HEX #F5A20B | RGB 245, 162, 11 | CMJN 0, 34, 96, 4
+
+BLANC CHAUD
+HEX #FFFDF6 | RGB 255, 253, 246 | CMJN 0, 1, 4, 0
+
+ROUGE D'ACCENT (usage limité)
+HEX #D92D27 | RGB 217, 45, 39 | CMJN 0, 79, 82, 15
+
+NOIR CHARBON
+HEX #151917 | RGB 21, 25, 23 | CMJN 16, 0, 8, 90
+
+Impression : convertir dans le profil CMJN de l'imprimeur et demander une épreuve contractuelle.
+Écran : utiliser les valeurs HEX/RGB dans l'espace sRGB.

@@ -1,0 +1,1 @@
+<header class="admin-header py-4"><div class="container"><p class="catalog-kicker mb-1">Administration du catalogue</p><div class="d-flex flex-wrap align-items-end justify-content-between gap-3"><h1 class="mb-0 fw-bold">@yield('admin-title')</h1>@include('admin.partials.nav')</div></div></header>

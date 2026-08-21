@@ -1,0 +1,18 @@
+@extends('layouts.app')
+@section('title', 'Mon profil — Kaay Niam Food')
+@section('content')
+<section class="profile-page"><header class="profile-hero"><div class="container py-5"><a class="profile-back" href="{{ route('dashboard') }}">← Retour au tableau de bord</a><p class="catalog-kicker mt-4 mb-2">Carnet personnel</p><h1>Mon profil</h1><p>Des coordonnées justes garantissent un appel de validation rapide.</p></div></header><div class="container py-5"><div class="row g-4 align-items-start">
+<div class="col-lg-7"><section class="profile-ticket" aria-labelledby="identity-title"><div class="profile-ticket__number">FICHE № {{ str_pad((string) $user->id, 4, '0', STR_PAD_LEFT) }}</div><p class="catalog-kicker mb-1">Identité & contact</p><h2 id="identity-title">Vos informations</h2><p class="profile-ticket__intro">Le comptoir utilise surtout votre téléphone pour confirmer les commandes.</p>@if($errors->any())<p class="profile-error-note" role="alert">Certains champs nécessitent votre attention.</p>@endif
+<form class="profile-form" method="POST" action="{{ route('profile.update') }}">@csrf @method('PATCH')
+<div><label class="form-label" for="name">Nom complet</label><input class="form-control @error('name') is-invalid @enderror" id="name" name="name" value="{{ old('name', $user->name) }}" autocomplete="name" required>@error('name')<div class="invalid-feedback">{{ $message }}</div>@enderror</div>
+<div><label class="form-label" for="phone">Téléphone</label><input class="form-control @error('phone') is-invalid @enderror" id="phone" name="phone" value="{{ old('phone', $user->phone) }}" inputmode="tel" autocomplete="tel" required>@error('phone')<div class="invalid-feedback">{{ $message }}</div>@enderror</div>
+<div><label class="form-label" for="email">Courriel <small>(facultatif selon votre compte)</small></label><input class="form-control @error('email') is-invalid @enderror" type="email" id="email" name="email" value="{{ old('email', $user->email) }}" autocomplete="email">@error('email')<div class="invalid-feedback">{{ $message }}</div>@enderror</div>
+<button class="btn btn-kn btn-lg" type="submit">Enregistrer mes informations</button></form></section></div>
+<div class="col-lg-5"><section class="profile-ticket profile-ticket--security" aria-labelledby="password-title"><span class="profile-lock" aria-hidden="true">●</span><p class="catalog-kicker mb-1">Sécurité</p><h2 id="password-title">Changer le mot de passe</h2><p class="profile-ticket__intro">Utilisez une phrase secrète unique que vous ne partagez avec personne.</p>
+<form class="profile-form" method="POST" action="{{ route('profile.password') }}">@csrf @method('PUT')
+<div><label class="form-label" for="current_password">Mot de passe actuel</label><input class="form-control @error('current_password') is-invalid @enderror" type="password" id="current_password" name="current_password" autocomplete="current-password" required>@error('current_password')<div class="invalid-feedback">{{ $message }}</div>@enderror</div>
+<div><label class="form-label" for="new_password">Nouveau mot de passe</label><input class="form-control @error('password') is-invalid @enderror" type="password" id="new_password" name="password" autocomplete="new-password" required>@error('password')<div class="invalid-feedback">{{ $message }}</div>@enderror</div>
+<div><label class="form-label" for="new_password_confirmation">Confirmer le mot de passe</label><input class="form-control" type="password" id="new_password_confirmation" name="password_confirmation" autocomplete="new-password" required></div>
+<button class="btn btn-outline-kn btn-lg" type="submit">Mettre à jour la sécurité</button></form></section></div>
+</div></div></section>
+@endsection

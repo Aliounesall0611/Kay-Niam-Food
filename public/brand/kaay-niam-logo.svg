@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="760" viewBox="0 0 1600 760" role="img" aria-labelledby="title desc">
+  <title id="title">Logo vectoriel Kaay Niam Food</title>
+  <desc id="desc">Logo professionnel vert forêt, orange doré et blanc avec toque et spatule.</desc>
+  <defs>
+    <style>
+      .green{fill:#063D2E}.dark{fill:#02291F}.orange{fill:#F5A20B}.white{fill:#FFFDF6}
+      .name{font-family:Montserrat,Arial,sans-serif;font-weight:800;letter-spacing:4px}
+      .food{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-style:italic}
+      .tag{font-family:Montserrat,Arial,sans-serif;font-weight:600;letter-spacing:5px}
+    </style>
+  </defs>
+  <g id="background" class="green">
+    <rect x="20" y="20" width="1560" height="720" rx="84"/>
+  </g>
+  <g id="emblem" transform="translate(78 70)">
+    <circle cx="310" cy="310" r="282" class="dark" stroke="#F5A20B" stroke-width="18"/>
+    <circle cx="310" cy="310" r="252" fill="none" stroke="#FFFDF6" stroke-width="6" opacity=".9"/>
+    <g id="chef-hat" transform="translate(167 88)">
+      <path class="orange" stroke="#FFFDF6" stroke-width="12" stroke-linejoin="round" d="M59 119C25 115 6 93 6 65 6 31 34 7 68 14 85-2 115-6 138 9 165-5 202 7 212 37 248 37 274 60 274 91 274 119 252 140 219 142L213 210H63L59 119Z"/>
+      <path class="white" d="M77 155h122l-4 37H81z" opacity=".96"/>
+    </g>
+    <g id="monogram" class="white" font-family="Montserrat,Arial,sans-serif" font-weight="900" text-anchor="middle">
+      <text x="310" y="430" font-size="190" letter-spacing="-18">KN</text>
+    </g>
+    <path d="M142 505C234 553 385 558 481 503" fill="none" stroke="#F5A20B" stroke-width="18" stroke-linecap="round"/>
+    <g id="spatula" transform="translate(388 471) rotate(-7)">
+      <path d="M0 28h101" fill="none" stroke="#F5A20B" stroke-width="18" stroke-linecap="round"/>
+      <rect x="91" y="0" width="84" height="70" rx="12" class="orange"/>
+      <path d="M111 17h43M111 35h43M111 53h43" stroke="#063D2E" stroke-width="7" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g id="wordmark" transform="translate(710 168)">
+    <text class="name white" x="0" y="170" font-size="150">KAAY NIAM</text>
+    <path d="M8 204H755" fill="none" stroke="#F5A20B" stroke-width="15" stroke-linecap="round"/>
+    <text class="food orange" x="3" y="337" font-size="130">Food</text>
+    <g id="separator" transform="translate(330 300)">
+      <circle cx="0" cy="0" r="7" class="white"/><circle cx="28" cy="0" r="7" class="orange"/><circle cx="56" cy="0" r="7" class="white"/>
+    </g>
+    <text class="tag white" x="0" y="444" font-size="34">BON GOÛT • BONHEUR • PARTAGE</text>
+  </g>
+</svg>

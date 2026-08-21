@@ -1,0 +1,1 @@
+@if($errors->any())<div class="alert app-alert app-alert--danger" role="alert"><span aria-hidden="true">!</span><div><strong>Veuillez corriger les informations suivantes :</strong><ul class="mb-0 mt-2">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div></div>@endif

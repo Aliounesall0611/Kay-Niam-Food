@@ -1,0 +1,18 @@
+[Unit]
+Description=Kaay Niam Food - traitement de la file d'attente
+After=network.target postgresql.service
+
+[Service]
+User=www-data
+Group=www-data
+Restart=always
+RestartSec=5
+WorkingDirectory=/var/www/kaay-niam/current
+ExecStart=/usr/bin/php artisan queue:work database --sleep=3 --tries=3 --backoff=10,30,60 --timeout=120 --max-time=3600
+StandardOutput=journal
+StandardError=journal
+KillSignal=SIGTERM
+TimeoutStopSec=3600
+
+[Install]
+WantedBy=multi-user.target
