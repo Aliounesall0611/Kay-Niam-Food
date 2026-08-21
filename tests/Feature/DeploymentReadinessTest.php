@@ -39,6 +39,11 @@ class DeploymentReadinessTest extends TestCase
         $this->assertFileExists(base_path('deployment/nginx/kaay-niam.conf.example'));
         $this->assertFileExists(base_path('deployment/systemd/kaay-niam-worker.service.example'));
         $this->assertFileExists(base_path('deployment/cron/kaay-niam-scheduler.example'));
+        $this->assertFileExists(base_path('Dockerfile'));
+        $this->assertFileExists(base_path('render.yaml'));
+        $this->assertFileExists(base_path('deployment/render/start.sh'));
+        $this->assertStringContainsString('/health/live', file_get_contents(base_path('render.yaml')));
+        $this->assertStringNotContainsString('DB_PASSWORD=', file_get_contents(base_path('render.yaml')));
         $this->assertArrayHasKey('app:backup-database', Artisan::all());
     }
 }
