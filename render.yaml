@@ -64,7 +64,7 @@ services:
       - key: AWS_DEFAULT_REGION
         sync: false
       - key: AWS_BUCKET
-        value: product-images
+        value: products-images
       - key: AWS_ENDPOINT
         sync: false
       - key: AWS_URL

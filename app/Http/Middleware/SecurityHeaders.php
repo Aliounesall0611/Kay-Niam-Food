@@ -38,9 +38,10 @@ class SecurityHeaders
         }
 
         if (config('security.csp_enabled', false)) {
+            $imgSources = config('security.csp_img_sources', ["'self'", 'data:', 'blob:']);
             $response->headers->set('Content-Security-Policy', implode('; ', [
                 "default-src 'self'", "base-uri 'self'", "object-src 'none'", "frame-ancestors 'none'",
-                "form-action 'self'", "img-src 'self' data: blob:", "font-src 'self' data:",
+                "form-action 'self'", 'img-src '.implode(' ', $imgSources), "font-src 'self' data:",
                 "style-src 'self' 'unsafe-inline'", "script-src 'self'", "connect-src 'self'", 'upgrade-insecure-requests',
             ]));
         }

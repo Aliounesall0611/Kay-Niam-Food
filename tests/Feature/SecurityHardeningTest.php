@@ -29,6 +29,34 @@ class SecurityHardeningTest extends TestCase
         $this->assertStringNotContainsString("script-src 'self' 'unsafe-inline'", $policy);
     }
 
+    public function test_content_security_policy_allows_storage_host_for_product_images(): void
+    {
+        config([
+            'security.csp_enabled' => true,
+            'security.csp_img_sources' => ["'self'", 'data:', 'blob:', 'https://abcdefghijklmnop.supabase.co'],
+        ]);
+
+        $policy = (string) $this->get(route('home'))->headers->get('Content-Security-Policy');
+        $imgSrc = collect(explode('; ', $policy))->first(fn (string $directive) => str_starts_with($directive, 'img-src'));
+
+        $this->assertNotNull($imgSrc);
+        $this->assertStringContainsString("'self'", $imgSrc);
+        $this->assertStringContainsString('https://abcdefghijklmnop.supabase.co', $imgSrc);
+    }
+
+    public function test_csp_image_sources_are_derived_from_s3_endpoint(): void
+    {
+        $_SERVER['AWS_ENDPOINT'] = $_ENV['AWS_ENDPOINT'] = 'https://abcdefghijklmnop.supabase.co/storage/v1/s3';
+
+        try {
+            $config = require config_path('security.php');
+
+            $this->assertContains('https://abcdefghijklmnop.supabase.co', $config['csp_img_sources']);
+        } finally {
+            unset($_SERVER['AWS_ENDPOINT'], $_ENV['AWS_ENDPOINT']);
+        }
+    }
+
     public function test_login_attempts_are_rate_limited_by_login_and_ip(): void
     {
         for ($attempt = 1; $attempt <= 5; $attempt++) {
