@@ -77,5 +77,15 @@ services:
         value: warning
       - key: RUN_MIGRATIONS
         value: "true"
+      - key: STAFF_BOOTSTRAP_ENABLED
+        value: "false"
+      - key: STAFF_ADMIN_NAME
+        value: Administrateur
+      - key: STAFF_ADMIN_PHONE
+        sync: false
+      - key: STAFF_ADMIN_EMAIL
+        value: admin@gmail.com
+      - key: STAFF_ADMIN_PASSWORD
+        sync: false
       - key: BACKUP_ENABLED
         value: "false"

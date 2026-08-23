@@ -13,4 +13,8 @@ if [ "${RUN_MIGRATIONS:-true}" = "true" ]; then
     php artisan migrate --force
 fi
 
+if [ "${STAFF_BOOTSTRAP_ENABLED:-false}" = "true" ]; then
+    php artisan db:seed --class=Database\\Seeders\\StaffSeeder --force
+fi
+
 exec /usr/bin/supervisord -c /etc/supervisor/conf.d/kaay-niam.conf
