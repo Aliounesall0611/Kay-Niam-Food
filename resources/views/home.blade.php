@@ -51,7 +51,7 @@
                 @foreach($featuredProducts as $product)
                     <article class="home-favorite home-reveal">
                         <div class="home-product-art">
-                            @if($product->image_path)<img src="{{ Storage::url($product->image_path) }}" alt="{{ $product->name }}" width="640" height="480" loading="lazy">
+                            @if($product->image_url)<img src="{{ $product->image_url }}" alt="{{ $product->name }}" width="640" height="480" loading="lazy">
                             @else<span aria-hidden="true">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span><b aria-hidden="true">KN</b>@endif
                         </div>
                         <div class="home-favorite__body"><p>{{ $product->category->name }}</p><h3><a href="{{ route('catalog.show', $product) }}">{{ $product->name }}</a></h3><strong>{{ number_format($product->price_xof, 0, ',', ' ') }} <small>F CFA</small></strong></div>
@@ -68,7 +68,7 @@
                 @foreach($category->products as $product)
                     <article class="home-menu-item home-reveal">
                         <a class="home-menu-item__media" href="{{ route('catalog.show', $product) }}" tabindex="-1" aria-hidden="true">
-                            @if($product->image_path)<img src="{{ Storage::url($product->image_path) }}" alt="" width="480" height="360" loading="lazy">@else<span>{{ mb_substr($product->name, 0, 1) }}</span><small>KN</small>@endif
+                            @if($product->image_url)<img src="{{ $product->image_url }}" alt="" width="480" height="360" loading="lazy">@else<span>{{ mb_substr($product->name, 0, 1) }}</span><small>KN</small>@endif
                         </a>
                         <div class="home-menu-item__copy">@if($product->is_featured)<span class="home-badge">Favori</span>@endif<h3><a href="{{ route('catalog.show', $product) }}">{{ $product->name }}</a></h3><p>{{ Str::limit($product->description ?: 'Une recette généreuse préparée à la commande dans notre cuisine à Bambey.', 110) }}</p></div>
                         <strong class="home-price">{{ number_format($product->price_xof, 0, ',', ' ') }}<small>F CFA</small></strong>

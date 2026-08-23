@@ -27,7 +27,7 @@
                 <div class="col-sm-6 col-lg-4">
                     <article class="product-card">
                         <div class="product-media">
-                            @if($product->image_path)<img src="{{ Storage::url($product->image_path) }}" alt="{{ $product->name }}" loading="lazy">@else<div class="product-placeholder"><span>{{ $product->name }}</span></div>@endif
+                            @if($product->image_url)<img src="{{ $product->image_url }}" alt="{{ $product->name }}" loading="lazy">@else<div class="product-placeholder"><span>{{ $product->name }}</span></div>@endif
                         </div>
                         <div class="p-4">
                             <div class="d-flex justify-content-between align-items-start gap-3 mb-2"><span class="catalog-kicker">{{ $product->category->name }}</span>@if($product->is_featured)<span class="badge text-bg-warning">Vedette</span>@endif</div>

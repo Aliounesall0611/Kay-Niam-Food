@@ -21,7 +21,20 @@ Le conteneur exécute le serveur web, le worker de file et le planificateur. Les
 
 ## Limite du stockage local
 
-Sur le plan gratuit, le système de fichiers Render est éphémère. Les nouvelles photos téléversées dans `storage/app/public` disparaîtront lors d’un remplacement du conteneur. Avant l’exploitation réelle, utiliser Supabase Storage/S3 ou un disque persistant Render et adapter `FILESYSTEM_DISK`.
+Sur le plan gratuit, le système de fichiers Render est éphémère. Les photos produits sont donc configurées pour Supabase Storage via son interface S3.
+
+Dans Supabase, créer un bucket public nommé `product-images`, puis activer S3 dans **Storage > Settings > S3 Access Keys** et générer une paire de clés réservée au serveur. Renseigner ensuite dans Render :
+
+- `FILESYSTEM_DISK=s3`
+- `PRODUCT_IMAGES_DISK=s3`
+- `AWS_ACCESS_KEY_ID` et `AWS_SECRET_ACCESS_KEY` avec les clés S3 générées
+- `AWS_DEFAULT_REGION` avec la région affichée par Supabase
+- `AWS_BUCKET=product-images`
+- `AWS_ENDPOINT=https://PROJECT_REF.storage.supabase.co/storage/v1/s3`
+- `AWS_URL=https://PROJECT_REF.supabase.co/storage/v1/object/public/product-images`
+- `AWS_USE_PATH_STYLE_ENDPOINT=true`
+
+Les clés S3 contournent les politiques RLS : elles doivent rester exclusivement dans les variables secrètes Render et ne jamais être commitées dans Git.
 
 ## Vérification après déploiement
 

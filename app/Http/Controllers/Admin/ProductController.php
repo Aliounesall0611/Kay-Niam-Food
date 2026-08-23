@@ -13,6 +13,11 @@ use Illuminate\View\View;
 
 class ProductController extends Controller
 {
+    private function imageDisk()
+    {
+        return Storage::disk(config('filesystems.product_images_disk', 'public'));
+    }
+
     public function index(): View
     {
         $products = Product::query()->with('category')->orderBy('display_order')->orderBy('name')->paginate(20);
@@ -48,7 +53,7 @@ class ProductController extends Controller
         $product->update($data);
 
         if ($request->hasFile('image') && $oldImage) {
-            Storage::disk('public')->delete($oldImage);
+            $this->imageDisk()->delete($oldImage);
         }
 
         return redirect()->route('admin.products.index')->with('status', 'Produit mis à jour.');
@@ -60,7 +65,7 @@ class ProductController extends Controller
         $product->delete();
 
         if ($image) {
-            Storage::disk('public')->delete($image);
+            $this->imageDisk()->delete($image);
         }
 
         return back()->with('status', 'Produit supprimé.');
@@ -74,7 +79,7 @@ class ProductController extends Controller
         $validated['is_featured'] = $request->boolean('is_featured');
 
         if ($request->hasFile('image')) {
-            $validated['image_path'] = $request->file('image')->store('products', 'public');
+            $validated['image_path'] = $this->imageDisk()->putFile('products', $request->file('image'), 'public');
         } elseif ($product) {
             $validated['image_path'] = $product->image_path;
         }

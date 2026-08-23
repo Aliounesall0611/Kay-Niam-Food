@@ -5,7 +5,7 @@
     <a class="d-inline-block mb-4 text-decoration-none fw-bold text-success" href="{{ route('catalog.index') }}">← Retour au menu</a>
     <nav aria-label="Fil d’Ariane"><ol class="breadcrumb small"><li class="breadcrumb-item"><a href="{{ route('catalog.index') }}">Menu</a></li><li class="breadcrumb-item">{{ $product->category->name }}</li><li class="breadcrumb-item active" aria-current="page">{{ $product->name }}</li></ol></nav>
     <div class="row g-0 bg-white overflow-hidden product-detail-card">
-        <div class="col-lg-7 product-media product-detail-media">@if($product->image_path)<img src="{{ Storage::url($product->image_path) }}" alt="{{ $product->name }}">@else<div class="product-placeholder"><span>{{ $product->name }}</span></div>@endif</div>
+        <div class="col-lg-7 product-media product-detail-media">@if($product->image_url)<img src="{{ $product->image_url }}" alt="{{ $product->name }}">@else<div class="product-placeholder"><span>{{ $product->name }}</span></div>@endif</div>
         <div class="col-lg-5 p-4 p-lg-5 d-flex flex-column justify-content-center">
             <p class="catalog-kicker mb-2">{{ $product->category->name }}</p>
             <h1 class="display-4 fw-bold mb-3">{{ $product->name }}</h1>
