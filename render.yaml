@@ -87,5 +87,13 @@ services:
         value: admin@gmail.com
       - key: STAFF_ADMIN_PASSWORD
         sync: false
+      - key: STAFF_SECRETARY_NAME
+        value: Secrétaire
+      - key: STAFF_SECRETARY_EMAIL
+        value: secretaire@gmail.com
+      - key: STAFF_SECRETARY_PHONE
+        sync: false
+      - key: STAFF_SECRETARY_PASSWORD
+        sync: false
       - key: BACKUP_ENABLED
         value: "false"

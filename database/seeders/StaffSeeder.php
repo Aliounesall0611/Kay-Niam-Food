@@ -60,11 +60,22 @@ class StaffSeeder extends Seeder
             return;
         }
 
-        $data = config('staff.bootstrap.admin');
-        $email = $data['email'] ?? null;
+        foreach ([[UserRole::Admin, config('staff.bootstrap.admin')], [UserRole::Secretary, config('staff.bootstrap.secretary')]] as [$role, $data]) {
+            $this->seedProductionStaff($role, $data);
+        }
+    }
 
-        if (is_string($email) && User::query()->where('email', $email)->exists()) {
-            $this->command?->info('Le compte administrateur existe déjà ; son mot de passe reste inchangé.');
+    private function seedProductionStaff(UserRole $role, mixed $data): void
+    {
+        $email = is_array($data) ? ($data['email'] ?? null) : null;
+        $password = is_array($data) ? ($data['password'] ?? null) : null;
+
+        if (! is_string($email) || $email === '' || ! is_string($password) || $password === '') {
+            return;
+        }
+
+        if (User::query()->where('email', $email)->exists()) {
+            $this->command?->info("Le compte {$email} existe déjà ; son mot de passe reste inchangé.");
 
             return;
         }
@@ -78,7 +89,7 @@ class StaffSeeder extends Seeder
 
         if ($validator->fails()) {
             throw new RuntimeException(
-                'Variables STAFF_ADMIN_* invalides ou mot de passe trop faible.',
+                "Variables STAFF_* invalides ou mot de passe trop faible pour {$email}.",
             );
         }
 
@@ -88,10 +99,10 @@ class StaffSeeder extends Seeder
             'phone' => $validated['phone'],
             'email' => $validated['email'],
             'password' => Hash::make($validated['password']),
-            'role' => UserRole::Admin,
+            'role' => $role,
             'is_active' => true,
         ]);
 
-        $this->command?->info('Le compte administrateur a été créé par le seeder sécurisé.');
+        $this->command?->info("Le compte {$email} a été créé par le seeder sécurisé.");
     }
 }
